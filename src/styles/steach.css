@@ -1,0 +1,632 @@
+/* steachIDE Docs / Aegil Styling
+ * Fonts, font-sizes, and color palette mirror steachide.com exactly:
+ * - Sans: Google Sans Variable
+ * - Mono: Google Sans Code Variable
+ * - Base Font Size: 14px (0.875rem)
+ * - Background: #08090a, Surface: #0f1011, Border: #23252a, Foreground: #f7f8f8, Accent: #4ea7fc
+ */
+
+@font-face {
+  font-family: 'Google Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url('/fonts/google-sans-latin.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Google Sans Code Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url('/fonts/google-sans-code-latin.woff2') format('woff2-variations');
+}
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Steach Brand Tokens */
+  --background: #08090a;
+  --foreground: #f7f8f8;
+  --surface: #0f1011;
+  --surface-2: #17181b;
+  --surface-3: #1e1f23;
+  --popover: #141517;
+  --muted: #8a8f98;
+  --subtle: #8e939d;
+  --border: #23252a;
+  --input: #2a2c31;
+  --ring: #f7f8f8;
+  --success: #4cb782;
+  --warning: #f2c94c;
+  --danger: #eb5757;
+  --info: #4ea7fc;
+  --accent: #ffffff;
+  --accent-foreground: #08090a;
+  --accent-text: #f7f8f8;
+  --glow: rgba(255, 255, 255, 0.08);
+  --panel-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px -8px rgba(0, 0, 0, 0.6);
+
+  /* Typography */
+  --font-sans: 'Google Sans Variable', 'Google Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Google Sans Code Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Starlight Variable Mapping */
+  --sl-font: var(--font-sans);
+  --sl-font-mono: var(--font-mono);
+  --sl-text-body: 0.875rem; /* 14px */
+  --sl-content-width: 48rem;
+  --sl-nav-height: 8.2rem;
+  --sl-sidebar-width: 17rem;
+
+  --sl-color-black: #000000;
+  --sl-color-gray-6: #0f1011; /* steach surface */
+  --sl-color-gray-5: #17181b; /* steach surface-2 */
+  --sl-color-gray-4: #23252a; /* steach border */
+  --sl-color-gray-3: #8a8f98; /* steach muted */
+  --sl-color-gray-2: #8e939d; /* steach subtle */
+  --sl-color-gray-1: #d1d5db;
+  --sl-color-white: #f7f8f8; /* steach foreground */
+  --sl-color-bg: #08090a;    /* steach background */
+  --sl-color-bg-nav: #08090a;
+  --sl-color-bg-sidebar: #08090a;
+  --sl-color-hairline: #23252a;
+  --sl-color-hairline-light: #2a2c31;
+  --sl-color-hairline-shade: #17181b;
+  --sl-color-accent-low: #0f1f38;
+  --sl-color-accent: #4ea7fc; /* steach info / brand blue */
+  --sl-color-accent-high: #70baff;
+  --sl-color-text-accent: #4ea7fc;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --background: #fbfbfc;
+  --foreground: #1b1c1f;
+  --surface: #ffffff;
+  --surface-2: #f3f3f5;
+  --surface-3: #ebebee;
+  --popover: #ffffff;
+  --muted: #4e525a;
+  --subtle: #5f636c;
+  --border: #e4e4e8;
+  --input: #dcdce0;
+  --ring: #1b1c1f;
+  --success: #27a567;
+  --warning: #c68a0a;
+  --danger: #d64545;
+  --info: #2f80ed;
+  --accent: #1b1c1f;
+  --accent-foreground: #ffffff;
+  --accent-text: #1b1c1f;
+  --glow: rgba(0, 0, 0, 0.06);
+  --panel-shadow: 0 1px 2px 0 rgba(16, 24, 40, 0.04), 0 4px 16px -6px rgba(16, 24, 40, 0.08);
+
+  --sl-color-white: #1b1c1f;
+  --sl-color-gray-1: #2d3036;
+  --sl-color-gray-2: #4e525a;
+  --sl-color-gray-3: #5f636c;
+  --sl-color-gray-4: #e4e4e8;
+  --sl-color-gray-5: #ebebee;
+  --sl-color-gray-6: #f3f3f5;
+  --sl-color-gray-7: #fbfbfc;
+  --sl-color-black: #ffffff;
+  --sl-color-bg: #fbfbfc;
+  --sl-color-bg-nav: #fbfbfc;
+  --sl-color-bg-sidebar: #fbfbfc;
+  --sl-color-hairline: #e4e4e8;
+  --sl-color-accent-low: #e8f3ff;
+  --sl-color-accent: #2f80ed;
+  --sl-color-accent-high: #1a6cd4;
+  --sl-color-text-accent: #2f80ed;
+}
+
+body {
+  font-family: var(--sl-font);
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--sl-font);
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 1.875rem !important; /* 30px */
+  line-height: 1.25 !important;
+}
+
+h2 {
+  font-size: 1.375rem !important; /* 22px */
+  line-height: 1.35 !important;
+  margin-top: 2rem !important;
+  margin-bottom: 0.75rem !important;
+}
+
+h3 {
+  font-size: 1.125rem !important; /* 18px */
+  line-height: 1.4 !important;
+  margin-top: 1.5rem !important;
+}
+
+h4 {
+  font-size: 0.9375rem !important; /* 15px */
+}
+
+/* Starlight Header Layout override to fit two-tier LangChain bar */
+header.header {
+  height: var(--sl-nav-height) !important;
+  padding: 0 !important;
+  border-bottom: 1px solid var(--border) !important;
+  background-color: var(--background) !important;
+}
+
+/* Fix native select double caret on theme dropdown */
+starlight-theme-select select {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  background-image: none !important;
+  padding-right: 1.5rem !important;
+  cursor: pointer;
+}
+
+/* =========================================================
+   Sidebar Styling (Matching Steach & LangChain Docs)
+   ========================================================= */
+
+nav.sidebar {
+  border-inline-end: 1px solid var(--border) !important;
+  background-color: var(--background) !important;
+}
+
+.sidebar-pane {
+  background-color: var(--background) !important;
+}
+
+.sidebar-content {
+  padding: 0.5rem 0.65rem 2rem 0.65rem !important;
+}
+
+/* Sidebar top-level groups spacing */
+.sidebar-content .top-level > li + li {
+  margin-top: 1.15rem !important;
+}
+
+/* Section Overline / Group Headers (Steach style) */
+.sidebar-content summary,
+.sidebar-content .large,
+.sidebar-content summary .group-label,
+.sidebar-content summary .large {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: var(--muted) !important;
+  line-height: 1.4 !important;
+}
+
+.sidebar-content summary {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0.25rem 0.5rem !important;
+  border-radius: 4px !important;
+  transition: color 0.15s ease !important;
+}
+
+.sidebar-content summary:hover,
+.sidebar-content summary:hover .large {
+  color: var(--foreground) !important;
+}
+
+/* Caret icon next to section headers */
+.sidebar-content .caret {
+  width: 13px !important;
+  height: 13px !important;
+  color: var(--subtle) !important;
+  transition: transform 0.15s ease, color 0.15s ease !important;
+}
+
+.sidebar-content summary:hover .caret {
+  color: var(--foreground) !important;
+}
+
+/* Sub-items indentation tree line */
+.sidebar-content ul ul li {
+  margin-inline-start: 0.5rem !important;
+  border-inline-start: 1px solid var(--border) !important;
+  padding-inline-start: 0.5rem !important;
+  margin-top: 1px !important;
+  margin-bottom: 1px !important;
+}
+
+/* Sidebar Link items (Steach style) */
+.sidebar-content a {
+  border-radius: 0.375rem !important;
+  padding: 0.25rem 0.55rem !important;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+  color: var(--muted) !important;
+  font-weight: 400 !important;
+  text-decoration: none !important;
+  transition: all 0.12s ease !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.sidebar-content a:hover {
+  color: var(--foreground) !important;
+  background-color: var(--surface-2) !important;
+}
+
+/* Active sidebar item */
+.sidebar-content a[aria-current='page'] {
+  color: #ffffff !important;
+  font-weight: 500 !important;
+  background-color: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Right Table of Contents ("On this page") */
+starlight-toc h2 {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: var(--muted) !important;
+}
+
+starlight-toc h2::before {
+  content: '≡ ';
+  font-size: 13px;
+  color: var(--muted);
+}
+
+starlight-toc a {
+  font-size: 13px !important;
+  color: var(--muted) !important;
+  border-inline-start: 2px solid transparent;
+  padding-inline-start: 0.75rem;
+  transition: all 0.15s ease;
+}
+
+starlight-toc a:hover {
+  color: var(--foreground) !important;
+}
+
+starlight-toc a[aria-current='true'] {
+  color: var(--info) !important;
+  font-weight: 500 !important;
+  border-inline-start: 2px solid var(--info) !important;
+}
+
+/* Code block containers matching steachide.com */
+.expressive-code {
+  margin: 1.25rem 0;
+  font-size: 13px !important;
+}
+
+.expressive-code .frame {
+  border-radius: 0.625rem !important;
+  border: 1px solid var(--border) !important;
+  background-color: #0c0d0f !important;
+  overflow: hidden;
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px -8px rgba(0, 0, 0, 0.6);
+}
+
+.expressive-code pre {
+  font-family: var(--font-mono) !important;
+  background-color: #0c0d0f !important;
+  padding: 0.85rem 1.1rem !important;
+  line-height: 1.55 !important;
+}
+
+/* Inline code spans */
+code:not(.expressive-code code) {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.3rem;
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+}
+
+/* Tables */
+.sl-markdown-content table {
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  margin: 1.25rem 0;
+  font-size: 13px;
+}
+
+.sl-markdown-content th {
+  background-color: var(--surface);
+  color: var(--foreground);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.sl-markdown-content td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
+}
+
+.sl-markdown-content tr:last-child td {
+  border-bottom: none;
+}
+
+/* Callout / Asides */
+.starlight-aside {
+  border-radius: 0.5rem !important;
+  border: 1px solid var(--border) !important;
+  background-color: var(--surface) !important;
+  padding: 0.85rem 1rem !important;
+  margin: 1.25rem 0 !important;
+}
+
+.starlight-aside--note {
+  border-left: 3px solid var(--info) !important;
+}
+
+.starlight-aside--tip {
+  border-left: 3px solid var(--success) !important;
+}
+
+.starlight-aside--caution,
+.starlight-aside--danger {
+  border-left: 3px solid var(--danger) !important;
+}
+
+.starlight-aside__title {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+}
+
+/* =========================================================
+   Homepage & Splash Hero Styling (Steach Design System)
+   ========================================================= */
+
+.hero {
+  padding-top: 1.5rem !important;
+  padding-bottom: 2.5rem !important;
+}
+
+.hero h1 {
+  font-size: clamp(1.85rem, 3.5vw, 2.65rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.2 !important;
+  color: var(--foreground) !important;
+}
+
+.hero .tagline {
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  color: var(--muted) !important;
+  max-width: 46ch !important;
+  margin-top: 0.75rem !important;
+}
+
+.hero .actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+  margin-top: 1.5rem !important;
+}
+
+/* Primary Action Button (White Pill in Steach style) */
+.hero .sl-link-button.primary {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.45rem !important;
+  height: 2.35rem !important;
+  padding: 0 1.25rem !important;
+  border-radius: 0.5rem !important;
+  background-color: var(--accent) !important;
+  color: var(--accent-foreground) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+  transition: all 0.15s ease !important;
+  border: 1px solid transparent !important;
+}
+
+.hero .sl-link-button.primary:hover {
+  filter: brightness(1.1) !important;
+}
+
+/* Secondary / Minimal Action Button (Outline Pill in Steach style) */
+.hero .sl-link-button.minimal,
+.hero .sl-link-button.secondary {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.45rem !important;
+  height: 2.35rem !important;
+  padding: 0 1.15rem !important;
+  border-radius: 0.5rem !important;
+  background-color: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--foreground) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.03) !important;
+  transition: all 0.15s ease !important;
+}
+
+.hero .sl-link-button.minimal:hover,
+.hero .sl-link-button.secondary:hover {
+  background-color: var(--surface-3) !important;
+  border-color: var(--input) !important;
+}
+
+/* Hero logo container */
+.hero > img {
+  border-radius: 1rem !important;
+  border: 1px solid var(--border) !important;
+  background-color: var(--surface) !important;
+  padding: 1.5rem !important;
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -8px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Homepage Section Eyebrow */
+.homepage-section-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2.5rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  width: 100%;
+}
+
+/* Audience Grid (Steach Card Style) */
+.audience-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+  gap: 0.85rem !important;
+  margin-top: 0.75rem !important;
+  margin-bottom: 3.5rem !important;
+}
+
+.audience-grid > a {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  gap: 0.45rem !important;
+  padding: 1.15rem 1.25rem !important;
+  border-radius: 0.75rem !important;
+  border: 1px solid var(--border) !important;
+  background-color: var(--surface) !important;
+  text-decoration: none !important;
+  transition: all 0.15s ease !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.03) !important;
+}
+
+.audience-grid > a:hover {
+  background-color: var(--surface-2) !important;
+  border-color: var(--input) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px -4px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+.audience-grid > a strong {
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: var(--foreground) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.audience-grid > a strong::after {
+  content: '›' !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  color: var(--subtle) !important;
+  transition: transform 0.15s ease, color 0.15s ease !important;
+  line-height: 1 !important;
+}
+
+.audience-grid > a:hover strong::after {
+  color: var(--info) !important;
+  transform: translateX(3px) !important;
+}
+
+.audience-grid > a span {
+  font-size: 12.5px !important;
+  line-height: 1.55 !important;
+  color: var(--muted) !important;
+}
+
+/* =========================================================
+   Visual Showcase & Side-by-Side Screenshot Frames
+   ========================================================= */
+
+.screenshot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.screenshot-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--panel-shadow);
+}
+
+.screenshot-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  display: block;
+}
+
+.screenshot-caption {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  font-weight: 500;
+}
+
+.studio-shot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.65rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--panel-shadow);
+}
+
+.studio-shot img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  display: block;
+}
+

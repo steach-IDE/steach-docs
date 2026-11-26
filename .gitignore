@@ -1,0 +1,7 @@
+node_modules
+dist
+.astro
+src/content/generated
+.env
+.DS_Store
+src/content/docs/reference/

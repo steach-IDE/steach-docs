@@ -1,0 +1,68 @@
+name: Deploy
+
+# Builds the static site and copies dist/ to the Caddy server behind docs.steachide.com.
+#
+# Secrets (Settings -> Secrets and variables -> Actions):
+#   DOCS_DEPLOY_HOST         the server's host name or IP
+#   DOCS_DEPLOY_USER         the SSH user that owns the site directory
+#   DOCS_DEPLOY_PATH         absolute path of the site root that Caddy serves, e.g. /srv/docs.steachide.com
+#   DOCS_DEPLOY_KEY          a private key used only for this deploy
+#   DOCS_DEPLOY_KNOWN_HOSTS  the server's line from `ssh-keyscan -t ed25519 <host>`
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-docs
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Every deploy secret is set
+        env:
+          DOCS_DEPLOY_HOST: ${{ secrets.DOCS_DEPLOY_HOST }}
+          DOCS_DEPLOY_USER: ${{ secrets.DOCS_DEPLOY_USER }}
+          DOCS_DEPLOY_PATH: ${{ secrets.DOCS_DEPLOY_PATH }}
+          DOCS_DEPLOY_KEY: ${{ secrets.DOCS_DEPLOY_KEY }}
+          DOCS_DEPLOY_KNOWN_HOSTS: ${{ secrets.DOCS_DEPLOY_KNOWN_HOSTS }}
+        run: |
+          missing=0
+          for name in DOCS_DEPLOY_HOST DOCS_DEPLOY_USER DOCS_DEPLOY_PATH DOCS_DEPLOY_KEY DOCS_DEPLOY_KNOWN_HOSTS; do
+            if [[ -z "${!name}" ]]; then echo "::error::$name is not set; nothing was deployed."; missing=1; fi
+          done
+          if [[ -n "$DOCS_DEPLOY_PATH" && ( "$DOCS_DEPLOY_PATH" != /* || "$DOCS_DEPLOY_PATH" == "/" ) ]]; then
+            echo "::error::DOCS_DEPLOY_PATH must be an absolute path to the site root, not /."; missing=1
+          fi
+          exit $missing
+
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm verify
+
+      - name: Copy dist/ to the server
+        env:
+          DOCS_DEPLOY_HOST: ${{ secrets.DOCS_DEPLOY_HOST }}
+          DOCS_DEPLOY_USER: ${{ secrets.DOCS_DEPLOY_USER }}
+          DOCS_DEPLOY_PATH: ${{ secrets.DOCS_DEPLOY_PATH }}
+          DOCS_DEPLOY_KEY: ${{ secrets.DOCS_DEPLOY_KEY }}
+          DOCS_DEPLOY_KNOWN_HOSTS: ${{ secrets.DOCS_DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DOCS_DEPLOY_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DOCS_DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          rsync -az --delete \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            dist/ "${DOCS_DEPLOY_USER}@${DOCS_DEPLOY_HOST}:${DOCS_DEPLOY_PATH%/}/"
+          rm -f ~/.ssh/deploy_key

@@ -1,0 +1,67 @@
+name: Work
+description: Every change starts here. Say why, and what done looks like.
+labels: []
+title: "type(scope): "
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [feature, bug, chore, docs]
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is wrong or missing, and who it affects. A person's words, not a solution.
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What will be true when this is done, in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What this change includes.
+    validations:
+      required: true
+  - type: textarea
+    id: non-goals
+    attributes:
+      label: Non-goals
+      description: What it deliberately leaves out.
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      description: "Each line is a check that passes or fails. Good: 'the CLI reference describes --design and pnpm coverage passes'. Not testable: 'improve the docs'. No testable criteria means the work does not start."
+      placeholder: "- [ ] ..."
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and risks
+      description: What must happen first, what could go wrong (ownership policy, determinism, toolchain pins).
+  - type: textarea
+    id: docs
+    attributes:
+      label: Docs impact
+      description: Which pages or annotations this changes, and the aegil code it describes, or "none, because ...". See .claude/rules/docs-update.md.
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      description: "ready only when the acceptance criteria are testable. draft: criteria missing or vague. blocked: waiting on something."
+      options: [draft, ready, blocked]
+      default: 0
+    validations:
+      required: true
